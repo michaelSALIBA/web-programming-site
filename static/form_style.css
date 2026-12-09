@@ -481,3 +481,46 @@ input[type="color"] {
   color: var(--text-main);
   border-color: var(--text-muted);
 }
+
+/* ===== Week 6: Review panel ===== */
+
+/* hide the form while the review panel is open (it stays in the page, so data is kept) */
+.profile-form.hidden {
+  display: none;
+}
+
+/* the panel is hidden by default ... */
+.review-panel {
+  display: none;
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  padding: var(--gap-lg);
+  box-shadow: var(--shadow-subtle);
+}
+
+/* ... and visible only when JavaScript adds the "open" class */
+.review-panel.open {
+  display: block;
+}
+
+.review-panel h3 {
+  color: var(--primary);
+  font-family: var(--font-heading);
+  margin-top: 0;
+}
+
+/* one line per field */
+.review-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--gap-lg) 0;
+}
+
+.review-list li {
+  padding: var(--gap-xs) 0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}

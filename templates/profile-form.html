@@ -12,7 +12,7 @@
     Complete this form to provide information about your academic background, technical skills, internship experience, and Final Year Project preferences.
   </p>
 
-  <form action="{{ url_for('submit_profile') }}" method="post" class="profile-form">
+  <form action="{{ url_for('submit_profile') }}" method="post" class="profile-form" id="profile-form">
 
     <!-- 1. Personal Information -->
     <fieldset class="form-section">
@@ -273,5 +273,19 @@
     </div>
 
   </form>
+  
+  <!-- Week 6: read-only review panel (hidden until the form is valid) -->
+  <section id="review-panel" class="review-panel">
+    <h3>Review Your Profile</h3>
+    <p class="form-intro">Check your answers. Click <strong>Edit</strong> to change something, or <strong>Confirm &amp; Submit</strong> to send.</p>
+
+      <ul id="review-list" class="review-list"></ul>
+
+    <div class="form-actions">
+      <button type="button" id="edit-btn" class="btn btn-secondary">Edit</button>
+      <button type="button" id="confirm-btn" class="btn btn-primary">Confirm &amp; Submit</button>
+    </div>
+  </section>
 </div>
+<script src="{{ url_for('static', filename='review.js') }}"></script>
 {% endblock %}
