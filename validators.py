@@ -5,8 +5,8 @@ from datetime import date
 # Regular expressions
 STUDENT_ID = re.compile(r"^\d{9}$")
 FULLNAME = re.compile(r"^[A-Za-z][A-Za-z .'\-]{1,79}$")
-EMAIL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._%+-]*@usek\.edu\.lb$")
-PHONE = re.compile(r"^\+961[ -]?(03|70|71|76|78|79|81)[ -]?\d{6}$")
+EMAIL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._%+-]*@(?:net\.)?usek\.edu\.lb$")
+PHONE = re.compile(r"^(\+?961|00961)?\s?0?(3|70|71|76|78|79|81)\s?\d{3}\s?\d{3}$")
 GITHUB = re.compile(r"^https://github\.com/[A-Za-z0-9_-]+/?$")
 HTTPS_URL = re.compile(r"^https://[^\s]+$")
 MONTH = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
@@ -23,34 +23,36 @@ GRADUATION = {"spring", "summer", "fall"}
 YESNO = {"yes", "no"}
 
 SKILLS = {
-    "Programming",
-    "Embedded Systems",
-    "Electronics",
-    "Computer Networks",
-    "Telecommunications",
-    "Biomedical Instruments",
-    "Machine Learning",
-    "Signal Processing"
+    "programming",
+    "embedded-systems",
+    "electronics",
+    "computer-networking",
+    "telecommunications",
+    "biomedical-instruments",
+    "machine-learning",
+    "signal-processing"
 }
 
 SOFTWARE = {
-    "MATLAB",
-    "LabVIEW",
-    "CAD Software",
-    "Simulink",
-    "Multisim",
-    "PpiSce"
+    "matlab",
+    "labview",
+    "cad",
+    "simulink",
+    "multisim",
+    "pspice"
 }
 
+
+
 PROJECT_AREAS = {
-    "Programming",
-    "Embedded Systems",
-    "Electronics",
-    "Computer Networks",
-    "Telecommunications",
-    "Biomedical Instruments",
-    "Machine Learning",
-    "Signal Processing"
+    "programming",
+    "embedded-systems",
+    "electronics",
+    "computer-networking",
+    "telecommunications",
+    "biomedical-instruments",
+    "machine-learning",
+    "signal-processing"
 }
 
 REQUIRED = {
@@ -366,6 +368,7 @@ def validate_profile(form):
 
     cleaned["confirmation"] = confirmation
 
+    cleaned["form_version"] = "1.0"
     return errors, cleaned
 
 

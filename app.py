@@ -36,6 +36,8 @@ Example inside profile.html (which extends your base.html):
   <p>Software: {{ software | join(', ') }}</p>
 """
 
+from email import errors
+
 from validators import validate_profile
 
 from flask import Flask, render_template, request
@@ -113,6 +115,8 @@ def profile_validated():
 
     if request.method == "POST":
         errors, cleaned = validate_profile(request.form)
+
+
 
         if errors:
             # Re-show the form with errors and previous values

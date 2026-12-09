@@ -13,8 +13,7 @@
  href="{{ url_for('static', filename='style.css') }}"
 />
 
-<link rel="stylesheet"
- href="{{ url_for('static', filename='my_styles.css') }}" />
+
 {% block head %}{% endblock %}
 
 </head>
@@ -31,6 +30,10 @@
         <li><a href="{{ url_for('web_history') }}">Web History</a></li> 
         <li><a href="{{ url_for('internet_history_ai') }}">Internet History (AI)</a></li>
         <li><a href="{{ url_for('web_history_ai') }}">Web History (AI)</a></li>
+        <li><a href="{{ url_for('submit_profile') }}">Student Profile</a></li>
+        <li><a href="{{ url_for('quiz') }}">JS Quiz</a></li>
+        <li><a href="{{ url_for('quiz.quiz_page') }}">Live Quiz</a></li>
+        <li><a href="{{ url_for('profile_validated') }}">Validated Profile</a></li>
     </ul>
 
 </nav>
